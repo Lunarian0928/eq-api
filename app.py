@@ -20,7 +20,7 @@ def health():
 
 
 @app.get("/equipment")
-def list_equipment():
+def list_equipment(status: str | None = None):
     if (hit := r.get("equipment")):
         return {"source": "cache", "items": json.loads(hit)}
     with psycopg.connect(DB_URL) as c:
