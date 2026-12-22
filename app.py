@@ -1,4 +1,8 @@
-import os, json, psycopg, redis
+import json
+import os
+
+import psycopg
+import redis
 from fastapi import FastAPI
 
 app = FastAPI(title="Equipment API")
