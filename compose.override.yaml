@@ -1,0 +1,10 @@
+services:
+  web:
+    volumes: ["./:/app"]   # 소스 bind mount
+    command: uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+  pgadmin:
+    image: dpage/pgadmin4:8
+    profiles: ["tools"]
+    ports: ["5050:80"]
+    environment: { PGADMIN_DEFAULT_EMAIL: admin@example.com, PGADMIN_DEFAULT_PASSWORD: admin }
+    depends_on: [db]

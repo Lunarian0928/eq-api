@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    image: eq-api:1.1
+    ports: ["8000:8000"]
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      DB_URL: postgresql://postgres:${DB_PASSWORD}@db:5432/eq
+      REDIS_HOST: cache
+    depends_on:
+      db: { condition: service_healthy }
+      cache: { condition: service_healthy }
+    # healthcheck는 2주차 Dockerfile의 HEALTHCHECK를 상속
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: "${DB_PASSWORD}", POSTGRES_DB: eq }
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d eq"], interval: 5s, retries: 10 }
+  cache:
+    image: redis:7-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s }
+volumes:
+  pgdata:
