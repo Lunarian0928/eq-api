@@ -15,3 +15,4 @@ DevOps 실습 과정에서 만드는 장비 조회 API입니다(FastAPI + Postgr
     ruff check . && pytest -q
 
 ![CI](https://github.com/Lunarian0928/eq-api/actions/workflows/ci.yml/badge.svg)
+# direct
