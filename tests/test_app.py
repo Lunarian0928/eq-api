@@ -53,3 +53,9 @@ def test_equipment_from_db(client):
 def test_equipment_cached(client):
     client.get('/equipment')
     assert client.get('/equipment').json()['source'] == 'cache'
+
+
+def test_metrics_exposed(client):
+    client.get('/healthz')
+    body = client.get('/metrics').text
+    assert 'http_requests_total' in body and 'http_request_duration_seconds_bucket' in body
