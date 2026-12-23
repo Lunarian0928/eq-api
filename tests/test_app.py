@@ -42,7 +42,7 @@ def client(monkeypatch):
 
 
 def test_health(client):
-    assert client.get('/healthz').json()['status'] == 'OK'
+    assert client.get('/healthz').json()['status'] == 'ok'
 
 
 def test_equipment_from_db(client):
