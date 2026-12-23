@@ -4,6 +4,7 @@ import os
 import psycopg
 import redis
 from fastapi import FastAPI
+from prometheus_fastapi_instrumentator import Instrumentator
 
 app = FastAPI(title="Equipment API")
 
@@ -28,3 +29,6 @@ def list_equipment(status: str | None = None):
     items = [{"id": i, "name": n, "status": s} for i, n, s in rows]
     r.set("equipment", json.dumps(items), ex=30)  # 30초 캐시
     return {"source": "db", "items": items}
+
+
+Instrumentator().instrument(app).expose(app)  # GET /metrics (Prometheus 가 긁어 가는 주소)
